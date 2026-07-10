@@ -1,75 +1,120 @@
-# React + TypeScript + Vite
+# Recipe Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern web application for managing recipes and ingredients, with AI-powered recipe suggestions using a local LLM.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Recipe Management**: Create, read, update, and delete recipes
+- **Ingredient Management**: Maintain your ingredient pantry
+- **AI Recipe Suggestions**: Generate new recipe ideas using a local LLM (Ollama)
+- **Search & Pagination**: Browse recipes with search and pagination support
+- **Responsive Design**: Built with Tailwind CSS for a clean, modern interface
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool and development server
+- **Tailwind CSS** - Styling
+- **React Router** - Client-side routing
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js (v18 or higher)
+- npm or pnpm
+- A backend API server running at `http://localhost:3000` (see [recipe-assistant](https://github.com/rkbart/recipe-assistant) for the Rails API)
+- [Ollama](https://ollama.com) (optional, for AI recipe suggestions)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```bash
+# Clone the repository
+git clone https://github.com/rkbart/recipe-assistant-web.git
+cd recipe-assistant-web
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+# Install dependencies
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Start the development server
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The application will be available at `http://localhost:5173`.
+
+The development server is configured to proxy API requests to `http://localhost:3000`.
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## API Endpoints
+
+The application expects the following API endpoints:
+
+### Recipes
+- `GET /api/v1/recipes` - List recipes (supports `search`, `sort`, `page`, `per_page` params)
+- `GET /api/v1/recipes/:id` - Get a single recipe
+- `POST /api/v1/recipes` - Create a recipe
+- `PATCH /api/v1/recipes/:id` - Update a recipe
+- `DELETE /api/v1/recipes/:id` - Delete a recipe
+
+### Ingredients
+- `GET /api/v1/ingredients` - List all ingredients
+- `GET /api/v1/ingredients/:id` - Get a single ingredient
+- `POST /api/v1/ingredients` - Create an ingredient
+- `PATCH /api/v1/ingredients/:id` - Update an ingredient
+- `DELETE /api/v1/ingredients/:id` - Delete an ingredient
+
+### AI Suggestions
+- `GET /api/v1/ai/recipe_suggestions` - List all suggestions
+- `GET /api/v1/ai/recipe_suggestions/:id` - Get a suggestion
+- `POST /api/v1/ai/recipe_suggestions` - Create a new recipe suggestion
+
+## Project Structure
 
 ```
+src/
+├── api/
+│   ├── api.ts           # Axios instance with base configuration
+│   ├── recipes.ts       # Recipe API functions
+│   ├── ingredients.ts     # Ingredient API functions
+│   └── suggestions.ts     # AI suggestion API functions
+├── components/
+│   ├── NavBar.tsx       # Navigation bar
+│   ├── RecipeCard.tsx   # Recipe card component
+│   └── Pagination.tsx   # Pagination component
+├── pages/
+│   ├── Home.tsx         # Landing page
+│   ├── RecipeList.tsx   # Recipe listing page
+│   ├── RecipeDetail.tsx # Recipe detail page
+│   ├── RecipeForm.tsx   # Recipe create/edit form
+│   ├── IngredientList.tsx # Ingredient listing page
+│   ├── IngredientForm.tsx # Ingredient create/edit form
+│   └── AISuggestions.tsx  # AI recipe suggestions page
+├── types.ts             # TypeScript type definitions
+├── App.tsx              # Main application with routes
+└── main.tsx             # Application entry point
+```
+
+## Routes
+
+- `/` - Home page
+- `/recipes` - Recipe list
+- `/recipes/new` - Create new recipe
+- `/recipes/:id` - Recipe detail
+- `/recipes/:id/edit` - Edit recipe
+- `/ingredients` - Ingredient list
+- `/ingredients/new` - Create new ingredient
+- `/ingredients/:id/edit` - Edit ingredient
+- `/suggestions` - AI recipe suggestions
+
+## License
+
+MIT
